@@ -1,0 +1,30 @@
+name: Verify generators
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  cross-language:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Build C++ generator
+        run: g++ -O2 -std=c++17 generators/cpp/main.cpp -o frequency-generator
+      - name: Generate Python result
+        run: python generators/python/generate.py --out results/python --seed 12345 --samples 250000
+      - name: Generate C++ result
+        run: ./frequency-generator --out results/cpp --seed 12345 --samples 250000
+      - name: Validate and compare
+        run: |
+          python validator/validate.py results/python
+          python validator/validate.py results/cpp
+          python validator/validate.py results/python --compare results/cpp
+      - name: Render PNG
+        run: python visualizer/render.py results/python --out results/frequency.png
+      - name: Verify PNG signature
+        run: python -c "from pathlib import Path; p=Path('results/frequency.png').read_bytes(); assert p[:8] == bytes([137,80,78,71,13,10,26,10])"
