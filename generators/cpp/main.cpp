@@ -1,4 +1,5 @@
 #include <array>
+#include <charconv>
 #include <cstdint>
 #include <filesystem>
 #include <fstream>
@@ -14,6 +15,34 @@
 // The metadata hash is populated by the companion Python helper.
 
 namespace fs = std::filesystem;
+
+std::uint64_t parse_u64(const std::string& text, const std::string& name) {
+    if (text.empty()) throw std::runtime_error(name + " must not be empty");
+    std::size_t start = text[0] == '+' ? 1 : 0;
+    if (start == text.size() || text[start] == '-')
+        throw std::runtime_error(name + " must be an unsigned 64-bit integer");
+
+    int base = 10;
+    if (text.compare(start, 2, "0x") == 0 || text.compare(start, 2, "0X") == 0) {
+        base = 16;
+        start += 2;
+    } else if (text.compare(start, 2, "0o") == 0 || text.compare(start, 2, "0O") == 0) {
+        base = 8;
+        start += 2;
+    } else if (text.compare(start, 2, "0b") == 0 || text.compare(start, 2, "0B") == 0) {
+        base = 2;
+        start += 2;
+    }
+    if (start == text.size()) throw std::runtime_error("invalid value for " + name);
+
+    std::uint64_t value = 0;
+    const char* first = text.data() + start;
+    const char* last = text.data() + text.size();
+    const auto parsed = std::from_chars(first, last, value, base);
+    if (parsed.ec != std::errc{} || parsed.ptr != last)
+        throw std::runtime_error("invalid unsigned 64-bit value for " + name + ": " + text);
+    return value;
+}
 constexpr std::uint64_t WIDTH = 1024;
 constexpr std::uint64_t HEIGHT = 1024;
 constexpr std::uint64_t BUCKET_COUNT = WIDTH * HEIGHT;
@@ -45,8 +74,8 @@ int main(int argc, char** argv) {
             if ((arg == "--out" || arg == "--seed" || arg == "--samples") && i + 1 >= argc)
                 throw std::runtime_error("missing value for " + arg);
             if (arg == "--out") out_dir = argv[++i];
-            else if (arg == "--seed") seed = std::stoull(argv[++i], nullptr, 0);
-            else if (arg == "--samples") samples = std::stoull(argv[++i], nullptr, 0);
+            else if (arg == "--seed") seed = parse_u64(argv[++i], "--seed");
+            else if (arg == "--samples") samples = parse_u64(argv[++i], "--samples");
             else if (arg == "--help") {
                 std::cout << "Usage: frequency-generator [--out DIR] [--seed N] [--samples N]\n";
                 return 0;
