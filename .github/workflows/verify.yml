@@ -31,11 +31,11 @@ jobs:
         run: ./frequency-generator --out results/cpp --seed 12345 --samples 250000
       - name: Validate and compare
         run: |
-          python validator/validate.py results/seed-${{ matrix.seed }}/python
-          python validator/validate.py results/seed-${{ matrix.seed }}/cpp
-          python validator/validate.py results/seed-${{ matrix.seed }}/python --compare results/seed-${{ matrix.seed }}/cpp
+          python validator/validate.py results/python
+          python validator/validate.py results/cpp
+          python validator/validate.py results/python --compare results/cpp
       - name: Render PNG
-        run: python visualizer/render.py results/seed-${{ matrix.seed }}/python --out results/seed-${{ matrix.seed }}/frequency.png
+        run: python visualizer/render.py results/python --out results/frequency.png
       - name: Verify PNG signature
         run: python -c "from pathlib import Path; p=Path('results/frequency.png').read_bytes(); assert p[:8] == bytes([137,80,78,71,13,10,26,10])"
 
@@ -59,13 +59,13 @@ jobs:
         run: ./frequency-generator --out results/seed-${{ matrix.seed }}/cpp --seed ${{ matrix.seed }} --samples 16777216
       - name: Validate and compare full results
         run: |
-          python validator/validate.py results/python
-          python validator/validate.py results/cpp
-          python validator/validate.py results/python --compare results/cpp
+          python validator/validate.py results/seed-${{ matrix.seed }}/python
+          python validator/validate.py results/seed-${{ matrix.seed }}/cpp
+          python validator/validate.py results/seed-${{ matrix.seed }}/python --compare results/seed-${{ matrix.seed }}/cpp
       - name: Analyze distribution
         run: python analysis/analyze.py results/seed-${{ matrix.seed }}/python --json-out results/seed-${{ matrix.seed }}/analysis.json --summary-out "$GITHUB_STEP_SUMMARY"
       - name: Render frequency map
-        run: python visualizer/render.py results/python --out results/frequency.png
+        run: python visualizer/render.py results/seed-${{ matrix.seed }}/python --out results/seed-${{ matrix.seed }}/frequency.png
       - name: Upload experiment artifacts
         uses: actions/upload-artifact@v4
         with:
