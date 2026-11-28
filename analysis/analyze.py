@@ -38,12 +38,13 @@ def analyze(result_dir: str) -> dict:
     degrees_freedom = buckets - 1
     # Wilson-Hilferty transform gives a useful upper-tail approximation for
     # a chi-square statistic with very large degrees of freedom.
-    if degrees_freedom > 0:
+    if degrees_freedom > 0 and expected >= 5:
         transformed = (chi_square / degrees_freedom) ** (1 / 3)
         z = (transformed - (1 - 2 / (9 * degrees_freedom))) / math.sqrt(2 / (9 * degrees_freedom))
         p_upper = 0.5 * math.erfc(z / math.sqrt(2))
+        p_applicable = True
     else:
-        z, p_upper = None, None
+        z, p_upper, p_applicable = None, None, False
 
     mean = total / buckets
     variance = sum((count - mean) ** 2 for count in counts) / buckets
@@ -64,6 +65,7 @@ def analyze(result_dir: str) -> dict:
         "degrees_of_freedom": degrees_freedom,
         "wilson_hilferty_z_approx": z,
         "chi_square_upper_tail_p_approx": p_upper,
+        "p_approximation_applicable_expected_count_at_least_5": p_applicable,
         "count_histogram": {str(k): v for k, v in histogram.items()},
         "interpretation": (
             "Descriptive diagnostic only. The p-value is an approximation under "
