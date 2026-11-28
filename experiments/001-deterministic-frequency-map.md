@@ -1,6 +1,6 @@
 # Experiment 001 — Deterministic frequency map
 
-**Status:** COMPLETED for the v1 SplitMix64 configuration; additional seeds, mappings, and PRNG families remain future experiments.
+**Status:** COMPLETED for the v1 SplitMix64 configuration across seeds 0, 1, and 42; alternate mappings and PRNG families remain future experiments.
 
 ## Question
 
@@ -46,16 +46,15 @@ A successful result demonstrates deterministic cross-language agreement for this
 
 ## Results
 
-Full-scale run completed by GitHub Actions on 2026-11-28.
+Full-scale runs completed by GitHub Actions on 2026-11-28. Each run used 16,777,216 samples and 1,048,576 buckets (expected mean = 16 per bucket). Python and C++ outputs were byte-for-byte identical for every seed.
 
-- Configuration: SplitMix64 v1, seed 0, 16,777,216 samples, 1,048,576 buckets (expected mean = 16 per bucket).
-- Python and C++ outputs were byte-for-byte identical.
-- SHA-256 of both `counts.bin` files: `6f26eef03b22b2c33b9ddfd8f63f44a4d18eb4c8d6890554ad5051fafa76d48d`.
-- Observed bucket counts: minimum 1, maximum 38; no empty buckets.
-- Observed mean: 16.000000; population variance: 16.001501.
-- Pearson chi-square: 1,048,674.375 with 1,048,575 degrees of freedom.
-- Wilson–Hilferty transformed z approximation: 0.0691; approximate upper-tail p-value: 0.4725.
+| Seed | SHA-256 (both implementations) | Min | Max | Population variance | Chi-square | Approx. upper-tail p |
+|---:|---|---:|---:|---:|---:|---:|
+| 0 | `6f26eef03b22b2c33b9ddfd8f63f44a4d18eb4c8d6890554ad5051fafa76d48d` | 1 | 38 | 16.001501 | 1,048,674.375 | 0.472463 |
+| 1 | `ea2258d0450a1028dd180625a28bcd65f21dd6e67ea25358e54a8d14f3be2e41` | 1 | 38 | 15.998367 | 1,048,469.000 | 0.528993 |
+| 42 | ` | 1 | 44 | 15.996141 | 1,048,323.125 | 0.568864 |
 
+For all three runs, the observed mean was exactly 16 and there were no empty buckets. Each chi-square test had 1,048,575 degrees of freedom; the reported p-values use the Wilson–Hilferty approximation.
 ### Interpretation
 
 The observed frequency distribution is consistent with the equal-probability bucket model for this run; the diagnostic does not show a meaningful deviation. The visual map looks like fine-grained noise, with no obvious large-scale pattern. Neither the p-value nor the heatmap proves that the generator is truly random. SplitMix64 is deterministic, and this experiment does not test cryptographic unpredictability or all possible forms of dependence.
