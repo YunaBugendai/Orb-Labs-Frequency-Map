@@ -26,9 +26,9 @@ Each bucket index maps directly to one pixel: `x = index % 1024`, `y = index // 
 
 - `generators/python/`: reference Python implementation.
 - `generators/cpp/`: C++ implementation.
-- `generators/orb/`: Orb! adapter contract and implementation notes.
 - `visualizer/`: converts a completed result into PNG (and optional CSV).
 - `validator/`: checks result structure, metadata, and count totals.
+- `analysis/`: computes statistical diagnostics from canonical frequency data.
 - `protocol/`: machine-readable output contract.
 - `experiments/`: experiment records and run notes.
 
