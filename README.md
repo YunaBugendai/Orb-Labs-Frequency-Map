@@ -77,7 +77,7 @@ The validator compares the exact binary frequency arrays, not the rendered PNGs.
 Every generator writes:
 
 - `counts.bin`: exactly 1,048,576 little-endian unsigned 64-bit counters.
-- `metadata.json`: parameters, algorithm identifier, and SHA-256 of the count file.
+- `metadata.json`: parameters and algorithm identifier; generators may include a SHA-256 digest.
 
 Do not compare runs with different seeds, sample counts, bucket mappings, or algorithm versions.
 
