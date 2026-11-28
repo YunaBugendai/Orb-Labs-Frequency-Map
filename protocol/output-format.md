@@ -36,7 +36,7 @@ All shifts are logical right shifts. All arithmetic wraps modulo 2^64.
 
 ## metadata.json
 
-Required fields:
+Required fields (the SHA-256 field is optional for producers; the validator always calculates it):
 
 ```json
 {
@@ -49,11 +49,11 @@ Required fields:
   "bucket_count": 1048576,
   "bucket_mapping": "output & 0xFFFFF",
   "counts_file": "counts.bin",
-  "counts_sha256": "..."
+  "generator": "implementation-name"
 }
 ```
 
-JSON may contain additional descriptive fields, but required fields and values must be preserved.
+JSON may contain additional descriptive fields, but required fields and values must be preserved. If present, `counts_sha256` MUST match the SHA-256 of `counts.bin`.
 
 ## Rendering rule
 
