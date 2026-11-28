@@ -15,6 +15,16 @@ jobs:
           python-version: "3.x"
       - name: Build C++ generator
         run: g++ -O2 -std=c++17 generators/cpp/main.cpp -o frequency-generator
+      - name: Reject invalid unsigned arguments
+        run: |
+          if ./frequency-generator --seed -1; then
+            echo "negative seed was incorrectly accepted"
+            exit 1
+          fi
+          if ./frequency-generator --samples 12junk; then
+            echo "malformed sample count was incorrectly accepted"
+            exit 1
+          fi
       - name: Generate Python result
         run: python generators/python/generate.py --out results/python --seed 12345 --samples 250000
       - name: Generate C++ result
