@@ -83,7 +83,7 @@ Do not compare runs with different seeds, sample counts, bucket mappings, or alg
 
 ## Statistical diagnostics
 
-`analysis/analyze.py` computes the expected and observed bucket counts, empty buckets, population variance, Pearson chi-square statistic, and a Wilson–Hilferty upper-tail p-value approximation when the expected count per bucket is at least 5. This is a diagnostic under an independent-uniform-output null model; it is not a proof of randomness. The full-scale GitHub Actions job runs both generators with the default 16,777,216 samples, compares their arrays, renders the PNG, and uploads the raw data and analysis as a 14-day artifact.
+`analysis/analyze.py` computes the expected and observed bucket counts, empty buckets, population variance, Pearson chi-square statistic, and a Wilson–Hilferty upper-tail p-value approximation when the expected count per bucket is at least 5. This is a diagnostic under an independent-uniform-output null model; it is not a proof of randomness. The full-scale GitHub Actions matrix repeats the default 16,777,216-sample experiment with seeds 0, 1, and 42. For each seed it compares Python and C++ arrays, analyzes the distribution, renders a PNG, and uploads the raw data and analysis as a 14-day artifact.
 
 ## Scientific controls and limitations
 
