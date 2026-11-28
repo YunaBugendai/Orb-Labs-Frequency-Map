@@ -81,7 +81,11 @@ Every generator writes:
 
 Do not compare runs with different seeds, sample counts, bucket mappings, or algorithm versions.
 
-## Statistical diagnostics\n\n`analysis/analyze.py` computes the expected and observed bucket counts, empty buckets, population variance, Pearson chi-square statistic, and a Wilson–Hilferty upper-tail p-value approximation when the expected count per bucket is at least 5. This is a diagnostic under an independent-uniform-output null model; it is not a proof of randomness. The full-scale GitHub Actions job runs both generators with the default 16,777,216 samples, compares their arrays, renders the PNG, and uploads the raw data and analysis as a 14-day artifact.\n\n## Scientific controls and limitations
+## Statistical diagnostics
+
+`analysis/analyze.py` computes the expected and observed bucket counts, empty buckets, population variance, Pearson chi-square statistic, and a Wilson–Hilferty upper-tail p-value approximation when the expected count per bucket is at least 5. This is a diagnostic under an independent-uniform-output null model; it is not a proof of randomness. The full-scale GitHub Actions job runs both generators with the default 16,777,216 samples, compares their arrays, renders the PNG, and uploads the raw data and analysis as a 14-day artifact.
+
+## Scientific controls and limitations
 
 1. A matching result across languages establishes implementation agreement for this test, not universal randomness.
 2. A heatmap can expose structure, but visual appearance alone is not a statistical test.
