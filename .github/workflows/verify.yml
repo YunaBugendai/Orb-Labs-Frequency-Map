@@ -31,15 +31,20 @@ jobs:
         run: ./frequency-generator --out results/cpp --seed 12345 --samples 250000
       - name: Validate and compare
         run: |
-          python validator/validate.py results/python
-          python validator/validate.py results/cpp
-          python validator/validate.py results/python --compare results/cpp
+          python validator/validate.py results/seed-${{ matrix.seed }}/python
+          python validator/validate.py results/seed-${{ matrix.seed }}/cpp
+          python validator/validate.py results/seed-${{ matrix.seed }}/python --compare results/seed-${{ matrix.seed }}/cpp
       - name: Render PNG
-        run: python visualizer/render.py results/python --out results/frequency.png
+        run: python visualizer/render.py results/seed-${{ matrix.seed }}/python --out results/seed-${{ matrix.seed }}/frequency.png
       - name: Verify PNG signature
         run: python -c "from pathlib import Path; p=Path('results/frequency.png').read_bytes(); assert p[:8] == bytes([137,80,78,71,13,10,26,10])"
 
   full-scale-experiment:
+    name: full-scale-experiment (seed ${{ matrix.seed }})
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [0, 1, 42]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -49,22 +54,22 @@ jobs:
       - name: Build C++ generator
         run: g++ -O3 -std=c++17 generators/cpp/main.cpp -o frequency-generator
       - name: Generate full Python result
-        run: python generators/python/generate.py --out results/python --seed 0 --samples 16777216
+        run: python generators/python/generate.py --out results/seed-${{ matrix.seed }}/python --seed ${{ matrix.seed }} --samples 16777216
       - name: Generate full C++ result
-        run: ./frequency-generator --out results/cpp --seed 0 --samples 16777216
+        run: ./frequency-generator --out results/seed-${{ matrix.seed }}/cpp --seed ${{ matrix.seed }} --samples 16777216
       - name: Validate and compare full results
         run: |
           python validator/validate.py results/python
           python validator/validate.py results/cpp
           python validator/validate.py results/python --compare results/cpp
       - name: Analyze distribution
-        run: python analysis/analyze.py results/python --json-out results/analysis.json --summary-out "$GITHUB_STEP_SUMMARY"
+        run: python analysis/analyze.py results/seed-${{ matrix.seed }}/python --json-out results/seed-${{ matrix.seed }}/analysis.json --summary-out "$GITHUB_STEP_SUMMARY"
       - name: Render frequency map
         run: python visualizer/render.py results/python --out results/frequency.png
       - name: Upload experiment artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: frequency-map-full-run
-          path: results/
+          name: frequency-map-seed-${{ matrix.seed }}
+          path: results/seed-${{ matrix.seed }}/
           if-no-files-found: error
           retention-days: 14
