@@ -1,6 +1,6 @@
 # Experiment 001 — Deterministic frequency map
 
-**Status:** Protocol defined; fresh runs pending.
+**Status:** COMPLETED for the v1 SplitMix64 configuration; additional seeds, mappings, and PRNG families remain future experiments.
 
 ## Question
 
