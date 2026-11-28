@@ -17,7 +17,7 @@ A secondary expectation is that the 20-bit bucket counts will be approximately b
 - Grid: 1,024 × 1,024.
 - Buckets: 1,048,576.
 - Default samples: 16,777,216.
-- Seed: 0.
+- Seeds: 0, 1, and 42.
 - Algorithm: SplitMix64 v1.
 - Bucket: low 20 bits of each output.
 - Canonical output: little-endian uint64 frequency array.
@@ -52,16 +52,16 @@ Full-scale runs completed by GitHub Actions on 2026-11-28. Each run used 16,777,
 |---:|---|---:|---:|---:|---:|---:|
 | 0 | `6f26eef03b22b2c33b9ddfd8f63f44a4d18eb4c8d6890554ad5051fafa76d48d` | 1 | 38 | 16.001501 | 1,048,674.375 | 0.472463 |
 | 1 | `ea2258d0450a1028dd180625a28bcd65f21dd6e67ea25358e54a8d14f3be2e41` | 1 | 38 | 15.998367 | 1,048,469.000 | 0.528993 |
-| 42 | ` | 1 | 44 | 15.996141 | 1,048,323.125 | 0.568864 |
+| 42 | `d41398d14de6ea3f669cbcdcc46d26d02b5f280d3a4a223fd2a5d31b8952afd3` | 1 | 44 | 15.996141 | 1,048,323.125 | 0.568864 |
 
 For all three runs, the observed mean was exactly 16 and there were no empty buckets. Each chi-square test had 1,048,575 degrees of freedom; the reported p-values use the Wilson–Hilferty approximation.
+
 ### Interpretation
 
-The observed frequency distribution is consistent with the equal-probability bucket model for this run; the diagnostic does not show a meaningful deviation. The visual map looks like fine-grained noise, with no obvious large-scale pattern. Neither the p-value nor the heatmap proves that the generator is truly random. SplitMix64 is deterministic, and this experiment does not test cryptographic unpredictability or all possible forms of dependence.
+Across these three runs, the observed frequency distributions are consistent with the equal-probability bucket model; the diagnostic does not show a meaningful deviation. The visual map looks like fine-grained noise, with no obvious large-scale pattern. Neither the p-value nor the heatmap proves that the generator is truly random. SplitMix64 is deterministic, and this experiment does not test cryptographic unpredictability or all possible forms of dependence.
 
 ### Next experiments
 
-1. Repeat with several independent seeds and compare the distribution summaries.
 2. Compare low-bit and high-bit bucket mappings as separate, pre-registered conditions.
 3. Add another PRNG family as a separate algorithm version.
 4. If investigating sequence dependence, use dedicated serial-correlation and bit-level tests rather than relying on the heatmap.
