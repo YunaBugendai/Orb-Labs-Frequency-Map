@@ -89,20 +89,20 @@ def main() -> int:
     if args.json_out:
         os.makedirs(os.path.dirname(os.path.abspath(args.json_out)), exist_ok=True)
         with open(args.json_out, "w", encoding="utf-8") as target:
-            target.write(rendered + "\\n")
+            target.write(rendered + "\n")
     if args.summary_out:
         with open(args.summary_out, "a", encoding="utf-8") as target:
-            target.write("## Frequency distribution diagnostics\\n\\n")
-            target.write(f"- Samples: {report['samples']:,}\\n")
-            target.write(f"- Buckets: {report['buckets']:,}\\n")
-            target.write(f"- Expected mean per bucket: {report['expected_count_per_bucket']:.6f}\\n")
-            target.write(f"- Observed min / max: {report['observed_min']} / {report['observed_max']}\\n")
-            target.write(f"- Observed mean / variance: {report['observed_mean']:.6f} / {report['observed_population_variance']:.6f}\\n")
-            target.write(f"- Empty buckets: {report['empty_buckets']}\\n")
-            target.write(f"- Chi-square: {report['chi_square']:.3f} (df={report['degrees_of_freedom']})\\n")
-            target.write(f"- Wilson–Hilferty z approximation: {report['wilson_hilferty_z_approx']:.4f}\\n")
-            target.write(f"- Approximate upper-tail p-value: {report['chi_square_upper_tail_p_approx']:.6g}\\n\\n")
-            target.write("> This is a diagnostic under an independent-uniform-output null model, not proof of randomness.\\n")
+            target.write("## Frequency distribution diagnostics\n\n")
+            target.write(f"- Samples: {report['samples']:,}\n")
+            target.write(f"- Buckets: {report['buckets']:,}\n")
+            target.write(f"- Expected mean per bucket: {report['expected_count_per_bucket']:.6f}\n")
+            target.write(f"- Observed min / max: {report['observed_min']} / {report['observed_max']}\n")
+            target.write(f"- Observed mean / variance: {report['observed_mean']:.6f} / {report['observed_population_variance']:.6f}\n")
+            target.write(f"- Empty buckets: {report['empty_buckets']}\n")
+            target.write(f"- Chi-square: {report['chi_square']:.3f} (df={report['degrees_of_freedom']})\n")
+            target.write(f"- Wilson–Hilferty z approximation: {report['wilson_hilferty_z_approx']:.4f}\n")
+            target.write(f"- Approximate upper-tail p-value: {report['chi_square_upper_tail_p_approx']:.6g}\n\n")
+            target.write("> This is a diagnostic under an independent-uniform-output null model, not proof of randomness.\n")
     return 0
 
 
