@@ -62,6 +62,6 @@ Across these three runs, the observed frequency distributions are consistent wit
 
 ### Next experiments
 
-2. Compare low-bit and high-bit bucket mappings as separate, pre-registered conditions.
-3. Add another PRNG family as a separate algorithm version.
-4. If investigating sequence dependence, use dedicated serial-correlation and bit-level tests rather than relying on the heatmap.
+1. Compare low-bit and high-bit bucket mappings as separate, pre-registered conditions.
+2. Add another PRNG family as a separate algorithm version.
+3. If investigating sequence dependence, use dedicated serial-correlation and bit-level tests rather than relying on the heatmap.
